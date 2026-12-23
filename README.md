@@ -10,6 +10,8 @@
 
 ```aws-methuselah``` runs on Python 3.14 and needs ```pipenv``` to be installed. Python requirements will be checked (and installed if missing) before execution.
 
+The EC2 price list (```resources/ec2-prices.json```) is not stored in this repository because it is too large for GitHub. It is downloaded from <https://ec2instances.info/instances.json> by ```resources/update.sh```. ```aws-methuselah.sh``` runs this automatically the first time, and you can refresh the file at any time with ```cd resources && bash update.sh```.
+
 ## Usage
 
 ```$ aws-methuselah.sh```
