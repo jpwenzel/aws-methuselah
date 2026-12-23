@@ -49,8 +49,8 @@ with open('resources/ec2-prices.json') as json_data:
 def instancePriceInRegion(instanceSize, region):
     # Ignore region for now
     #return calculateInstancePrices().get(instanceSize)
-    if priceList.get(instanceSize).get(region) is not None:
-        return float(priceList.get(instanceSize).get(region))
+    if priceList.get(instanceSize, {}).get(region) is not None:
+        return float(priceList.get(instanceSize, {}).get(region))
     else:
         return None
 
