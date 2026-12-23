@@ -229,5 +229,5 @@ if (len(resultTable) > 0):
         print('Costs are below notification threshold (${0:.2f}).'.format(costNotificationThreshold))
         sys.exit(0)
 else:
-    print('All clear (none found; {0}} running instances were ignored).'.format(totalignoredInstances))
+    print('All clear (none found; {0} running instances were ignored).'.format(totalignoredInstances))
     sys.exit(0)
