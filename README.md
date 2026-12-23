@@ -8,7 +8,7 @@
 
 ## Pre-requisites
 
-```aws-methuselah``` runs on Python 3.x and needs ```pipenv``` to be installed. Python requirements will be checked (and installed if missing) before execution.
+```aws-methuselah``` runs on Python 3.14 and needs ```pipenv``` to be installed. Python requirements will be checked (and installed if missing) before execution.
 
 ## Usage
 

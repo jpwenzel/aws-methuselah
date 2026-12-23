@@ -13,7 +13,7 @@ import sys
 from tabulate import tabulate
 import math
 import argparse
-from jq import jq
+import jq
 import json
 
 # ----------------------------------------------------------------------------
@@ -44,7 +44,7 @@ ignoredStacks = [
 priceList={}
 with open('resources/ec2-prices.json') as json_data:
     d = json.load(json_data)
-    priceList = jq("[ .[] | {(.instance_type): ( .pricing | to_entries | reduce .[] as $item ( {}; . + {($item.key): $item.value.linux.ondemand} ) ) } ] | add").transform(d)
+    priceList = jq.compile("[ .[] | {(.instance_type): ( .pricing | to_entries | reduce .[] as $item ( {}; . + {($item.key): $item.value.linux.ondemand} ) ) } ] | add").input_value(d).first()
 
 def instancePriceInRegion(instanceSize, region):
     # Ignore region for now
